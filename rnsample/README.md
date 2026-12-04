@@ -2,6 +2,9 @@
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
+Use Node.js 22.13 or newer (the repository pins Node.js with mise) and run
+`yarn install --frozen-lockfile` from this directory.
+
 ## Step 1: Start Metro
 
 First, you will need to run **Metro**, the JavaScript build tool for React Native.
@@ -32,21 +35,19 @@ yarn android
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+This sample uses [React Native's experimental Swift Package Manager support](https://reactnative.dev/blog/2026/08/11/react-native-0.87#experimental-swift-package-manager-support-for-ios). CocoaPods and Ruby are not required.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+React Native 0.88 reads the iOS deployment target from the Xcode project; no command-line override is needed.
 
-```sh
-bundle install
-```
+Playwire `13.3.0-alpha.2` declares its SwiftPM product name in its published metadata, so React Native 0.88 can autolink it without a local patch.
 
-Then, and every time you update your native dependencies, run:
+After a fresh clone or on CI, generate the local Swift packages before your first build:
 
 ```sh
-bundle exec pod install
+yarn spm
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The sample pins a `react-native-screens` 4.x nightly because the stable release does not ship a `Package.swift`. This prerelease is outside React Navigation's declared peer range.
 
 ```sh
 # Using npm
@@ -55,6 +56,8 @@ npm run ios
 # OR using Yarn
 yarn ios
 ```
+
+For direct Xcode builds, open `ios/rnsample.xcodeproj`.
 
 If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
